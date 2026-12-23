@@ -16,9 +16,12 @@ class Ship:
         self.rect.midbottom = self.screen_rect.midbottom
         # 存储小数表示的精确位置
         self.x = float(self.rect.x)
+        self.y = float(self.rect.y)
         # 移动标志
         self.moving_right = False
         self.moving_left = False
+        self.moving_up = False
+        self.moving_down = False
 
     def update(self):
         """根据移动标志调整飞船的位置"""
@@ -26,8 +29,13 @@ class Ship:
             self.x += self.settings.ship_speed
         if self.moving_left and self.rect.left > 0:
             self.x -= self.settings.ship_speed
-        # 根据self.x更新rect对象
+        if self.moving_up and self.rect.top > 0:
+            self.y -= self.settings.ship_speed
+        if self.moving_down and self.rect.bottom < self.screen_rect.bottom:
+            self.y += self.settings.ship_speed
+        # 根据self.x和self.y更新rect对象
         self.rect.x = int(self.x)
+        self.rect.y = int(self.y)
 
     def blitme(self):
         """在指定位置绘制飞船"""
